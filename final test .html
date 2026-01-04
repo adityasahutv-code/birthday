@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sanskriti 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    height:100vh;
+    font-family:'Quicksand',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ffdde1,#ee9ca7,#fad0c4,#ffd1ff);
+    background-size:400% 400%;
+    animation:bgMove 14s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Container */
+.container{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(14px);
+    border-radius:30px;
+    padding:40px;
+    width:90%;
+    max-width:750px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Headings */
+h1{
+    font-family:'Pacifico',cursive;
+    font-size:3.6em;
+    background:linear-gradient(45deg,#ff4d6d,#ff85a1,#ffd6e8);
+    background-size:300% 300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:textGlow 6s ease infinite;
+}
+@keyframes textGlow{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+button{
+    margin-top:30px;
+    padding:15px 45px;
+    font-size:1.1em;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff4d6d,#ff85a1);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 12px 25px rgba(255,77,109,0.6);
+    transition:0.3s;
+}
+button:hover{ transform:scale(1.15); }
+
+.music-box{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    padding:18px 26px;
+    background:rgba(255,255,255,0.95);
+    color:#ff4d6d;
+    font-weight:600;
+    font-size:1.1em;
+    border-radius:20px;
+    cursor:pointer;
+    box-shadow:0 15px 30px rgba(0,0,0,0.35);
+    z-index:9999;
+    text-align:center;
+}
+.music-box span{ display:block; font-size:1.3em; }
+.music-open{
+    opacity:0;
+    transform:translate(-50%, -50%) scale(0.6);
+    pointer-events:none;
+}
+
+/* Book/Slides */
+.book{
+    width:420px;
+    min-height:260px;
+    margin-top:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+    position:relative;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    display:none; 
+    overflow:hidden;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.page{
+    width:100%;
+    min-height:260px;
+    position:absolute;
+    top:0;
+    left:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:'Pacifico',cursive;
+    font-size:1.2em;
+    color:#ff4d6d;
+    text-align:center;
+    padding:25px 20px;
+    transition:all 0.5s ease;
+    overflow-wrap: break-word;
+}
+.page.active{ left:0; }
+
+.name-glow{ font-size:1.6em; color:#ff4d6d; text-shadow:0 0 25px #ff85a1; margin-top:10px; }
+
+#typed-message{
+    border:none;
+    background:transparent;
+    color:white;
+    font-family:'Pacifico', cursive;
+    font-size:1.5em;
+    text-align:center;
+    max-width:90%;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
+
+/* Final surprise overlay (photo) */
+#final-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: black url("https://drive.google.com/uc?export=download&id=1Z6Xw8lWINXHkOou7UMNk20MoMowQZsMa") no-repeat center center;
+    background-size: contain;
+    display:none;
+    z-index:5;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Navigation buttons */
+.nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,77,109,0.6);
+    border:none;
+    color:white;
+    padding:6px 12px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:1.1em;
+    box-shadow:0 5px 15px rgba(255,77,109,0.4);
+    transition:0.3s;
+    z-index:10;
+}
+.nav-btn:hover{ transform:scale(1.2); background:rgba(255,77,109,0.9); }
+
+.final-btn{
+    margin-top:15px;
+    padding:8px 18px;
+    font-size:1em;
+    border-radius:30px;
+    background:rgba(255,77,109,0.8);
+    color:white;
+    cursor:pointer;
+}
+.final-btn:hover{ background:rgba(255,77,109,1); }
+
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://drive.google.com/uc?export=download&id=1o0YBTOrXHVVg3dAyN5Z68tcFhXCXlDtW" type="audio/mpeg">
+</audio>
+
+<!-- Music Box -->
+<div class="music-box" id="musicBox" onclick="openMusic()">
+    Tap on me, Sanskriti 💖<br>
+    <span>🎀My Malkin🎀</span>
+</div>
+
+<div class="container">
+    <h1>Happy Birthday 🎂</h1>
+    <h1>My Love 💖</h1>
+
+    <!-- Click for Surprise -->
+    <button id="surpriseBtn">Click for Your Surprise 🎁</button>
+
+    <!-- Hidden Slides -->
+    <div class="surprise" id="surprise" style="display:none; width:100%; display:flex; justify-content:center; margin-top:20px;">
+        <div class="book" id="book">
+
+            <!-- Slide 1 -->
+            <div class="page active" id="page1">
+                🎉 Happy Birthday, My Love! 💖<br><br>
+                Today is all about celebrating your beautiful soul and the joy you bring to my life.<br>
+                <span class="name-glow">Sanskriti</span>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="page" id="page2">
+                🌸 “In you, I’ve found my best friend, my love, my home.” 🌸<br><br>
+                I promise to always stay by your side, support you, and never give up on us.
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="page" id="page3">
+                💕 You make me smile even in the hardest times. Knowing you are mine fills my heart with joy and love.<br><br>
+                <button class="final-btn" onclick="finalSurprise()">Final Surprise</button>
+            </div>
+
+            <!-- Navigation -->
+            <button class="nav-btn" id="prev" onclick="prevSlide()">❮</button>
+            <button class="nav-btn" id="next" onclick="nextSlide()">❯</button>
+
+        </div>
+    </div>
+</div>
+
+<!-- Final surprise overlay -->
+<div id="final-bg">
+    <div id="typed-message"></div>
+</div>
+
+<script>
+// Surprise button
+document.getElementById("surpriseBtn").addEventListener("click", ()=>{
+    document.getElementById("surprise").style.display="flex";
+    document.getElementById("book").style.display="flex";
+});
+
+// Music
+function openMusic(){
+    const box=document.getElementById("musicBox");
+    const music=document.getElementById("music");
+    box.classList.add("music-open");
+    music.play().catch(()=>{});
+    setTimeout(()=>box.remove(),600);
+}
+
+// Slider
+let pages = document.querySelectorAll('.page');
+let currentPage = 0;
+
+function showPage(index){
+    pages.forEach((p,i)=>{ p.classList.remove('active'); if(i===index) p.classList.add('active'); });
+}
+
+function nextSlide(){ 
+    if(currentPage < pages.length-1){ 
+        currentPage++; 
+        showPage(currentPage); 
+    } 
+}
+function prevSlide(){ if(currentPage > 0){ currentPage--; showPage(currentPage); } }
+
+// Final surprise
+function finalSurprise(){
+    document.querySelector('.container').style.display="none";
+    document.getElementById('surprise').style.display="none";
+    document.getElementById('final-bg').style.display="flex";
+    startTyping();
+}
+
+// Typing effect
+let message = "Sanskriti 💖, you are the light of my life, and every moment with you is magic. Happy Birthday! 🌸";
+let index=0;
+function startTyping(){
+    let typed = document.getElementById("typed-message");
+    typed.innerHTML="";
+    index=0;
+    let interval = setInterval(()=>{
+        typed.innerHTML += message.charAt(index);
+        index++;
+        if(index>=message.length) clearInterval(interval);
+    },60);
+}
+</script>
+
+</body>
+</html>
